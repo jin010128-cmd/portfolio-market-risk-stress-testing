@@ -1,58 +1,96 @@
-# Portfolio risk committee brief
+# 风险委员会简报
 
-**As of 2024-12-31 | USD hypothetical reference portfolio | HISTORICAL-MIRROR**  
-NAV: $10,000,000. Asset-price observations are not realized returns of any actual account.
+截至 2026-12-24 ｜ 1,000万美元模拟组合 ｜ 数据类型：historical-mirror
 
-## Decision required
-1 of 4 illustrative controls breach. Escalate breaches to a simulated risk committee; verify positions, valuation and inputs before any risk decision. Compare a 10 percentage-point cash counterfactual without representing an approved trade. Selected model: **Filtered historical**, using 2018–2020 validation only. Validation coverage rule satisfied: **True**. If false, the score-based fallback is provisional and demands review regardless of holdout results.
+## 请委员会决定
+**日常风险和压力损失都超限：99% VaR为 2.73%（限额 1.75%），最差压力损失为 19.80%（限额 8.00%）。**
+持仓没有变化。2024年底的99% VaR是1.26%、97.5% ES是1.31%，当时都通过；近期市场波动变大，同样的持仓现在超限。
 
-| Metric | Actual | Limit | Status |
+建议：
+1. **不直接豁免。** 9个情景中有7个超限，其中5个历史情景里有4个。这不是单个极端假设造成的。
+2. **先卖出新兴市场股票。** 它每卖1美元减少的压力损失最多。做完后99% VaR降到 1.50%、97.5% ES降到 1.55%，日常指标可以回到限额以内；最差压力损失降到 14.83%，仍超限，需要带期限的临时例外。
+3. **再二选一。** 保留8%的限额，就至少卖出 41.22% 的净值；保留现在的股债配置，就要由委员会正式把压力限额改到与之匹配的水平，不能靠反复豁免。
+
+| 指标 | 当前 | 示例限额 | 结果 |
 | --- | --- | --- | --- |
-| 1-day 99% VaR | 1.26% | 1.75% | PASS |
-| 1-day 97.5% ES | 1.31% | 2.25% | PASS |
-| Worst listed stress incl. exit cost | 19.80% | 8.00% | BREACH |
-| Largest positive vol contribution share | 42.93% | 60.00% | PASS |
+| 1日99% VaR | 2.73% | 1.75% | **超限** |
+| 1日97.5% ES | 2.59% | 2.25% | **超限** |
+| 最差压力损失（含退出成本） | 19.80% | 8.00% | **超限** |
+| 最大单一资产的风险贡献 | 46.72% | 60.00% | 通过 |
 
-## Model validation (2021–2024 only, 99% one-day)
-| Model | n | Breaches | Expected | Exact coverage p | Independence p | Pinball (bp) |
-| --- | --- | --- | --- | --- | --- | --- |
-| EWMA Gaussian | 1005 | 22 | 10.05 | 0.001 | 0.321 | 1.9 |
-| Filtered historical | 1005 | 10 | 10.05 | 1.0 | 0.654 | 1.852 |
-| Historical | 1005 | 8 | 10.05 | 0.634 | 0.72 | 2.259 |
+## 1. 日常模型还可靠吗
+| 方法 | 2021–2024年 突破/预期 | p值 | 2025–2026年 突破/预期 | p值  | 新数据是否合格 |
+| --- | --- | --- | --- | --- | --- |
+| 历史模拟 | 8 / 10.1 | 0.634 | 12 / 5.0 | 0.005 | 不合格 |
+| EWMA正态 | 22 / 10.1 | 0.001 | 12 / 5.0 | 0.005 | 不合格 |
+| 过滤历史模拟（采用） | 10 / 10.1 | 1.000 | 7 / 5.0 | 0.359 | 合格 |
 
-Expected violations are n × 1%; an exact binomial test checks frequency, not clustering, and independence p-values are asymptotic. The conditional ES severity comparison in the CSV is descriptive, not a formal ES backtest. Low violation counts imply limited power. No test passing establishes model adequacy.
+采用的模型在2018–2020年选定（验证期规则通过：是），之后没有调整。2025–2026年是旧版定稿时没有使用过的数据。突破次数很少，检验能力有限；合格只表示没有发现明显问题，不证明模型正确。
 
-![Holdout VaR](holdout_var.svg)
+![每日VaR](holdout_var.svg)
 
-## Joint stress losses
-| Scenario | Type | Net loss | Loss USD |
+## 2. 压力损失从哪里来
+| 情景 | 类型 | 起止 | 损失 | 金额 | 超过8% |
+| --- | --- | --- | --- | --- | --- |
+| 2008年金融危机 | 历史 | 2008-09-12 至 2008-10-10 | 16.95% | $1,694,834 | 是 |
+| 2020年疫情抛售 | 历史 | 2020-02-19 至 2020-03-23 | 16.69% | $1,669,189 | 是 |
+| 2022年通胀加息 | 历史 | 2021-12-31 至 2022-12-30 | 13.68% | $1,368,007 | 是 |
+| 2025年关税冲击 | 历史 | 2025-02-19 至 2025-04-08 | 7.72% | $771,655 | 否 |
+| 2026年秋季新兴市场和黄金下跌 | 历史 | 2026-08-27 至 2026-11-20 | 8.94% | $894,082 | 是 |
+| 股市大跌、资金避险 | 假设 | — | 11.85% | $1,185,250 | 是 |
+| 利率和信用利差各升200基点 | 假设 | — | 11.85% | $1,185,250 | 是 |
+| 美元走强、新兴市场下跌 | 假设 | — | 7.60% | $760,250 | 否 |
+| 股债金同跌、分散失效 | 假设 | — | 19.80% | $1,980,250 | 是 |
+
+**2026年的例子说明分散可能失效。** 8月27日至11月20日，黄金ETF变动 -23.60%，新兴市场股票ETF变动 -20.37%，组合按固定持仓亏损 8.84%。黄金没有起到保护作用。
+
+![压力损失](stress.svg)
+
+历史情景长度不同，不能和单日VaR比较概率。两个假设情景（股市大跌、利率和利差上升）的总损失恰好相同，但亏损来源不同，见 `stress_contributions.csv`。
+
+## 3. 减多少才够
+| 方案 | 卖出占净值 | 最差压力损失 | 仍超限的情景 | 99% VaR | 历史波动率 | 历史年化收益（现金按0计） | 交易成本 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 现状 | 0.00% | 19.80% | 7 | 2.73% | 10.81% | 7.27% | $0 |
+| 原方案：股票减10个百分点 | 10.00% | 16.84% | 6 | 2.08% | 8.65% | 6.32% | $1,000 |
+| 第一步：清掉新兴市场股票 | 15.00% | 14.83% | 5 | 1.50% | 7.23% | 6.27% | $2,250 |
+| 最少卖出达标 | 41.22% | 8.00% | 0 | 0.60% | 3.30% | 3.03% | $3,561 |
+| 全部按比例减仓 | 59.60% | 8.00% | 0 | 1.10% | 4.37% | 2.94% | $6,109 |
+| 只要求历史情景达标 | 29.12% | 11.15% | 2 | 0.80% | 4.83% | 4.53% | $2,956 |
+
+只用股指空头完全对冲美股，最差损失仍有 12.00%，因为国债、高收益债、新兴市场和黄金也在同时下跌。
+
+最差情景里各资产的减仓效率：
+
+| 资产 | 当前权重 | 每卖1美元少亏 | 全部卖出最多少亏 |
 | --- | --- | --- | --- |
-| GFC repricing | historical | 16.95% | $1,694,834 |
-| COVID-19 liquidation | historical | 16.69% | $1,669,189 |
-| 2022 inflation / rate shock | historical | 13.68% | $1,368,007 |
-| Equity crash / flight to quality | hypothetical | 11.85% | $1,185,250 |
-| Rates +200bp / spread +200bp | hypothetical | 11.85% | $1,185,250 |
-| USD surge / EM risk-off | hypothetical | 7.60% | $760,250 |
-| Joint drawdown / diversification breakdown | hypothetical | 19.80% | $1,980,250 |
+| 新兴市场股票 | 15.00% | 0.33美元 | 4.97% |
+| 美股 | 30.00% | 0.26美元 | 7.81% |
+| 高收益债 | 15.00% | 0.18美元 | 2.74% |
+| 美国国债 | 25.00% | 0.13美元 | 3.26% |
+| 黄金 | 10.00% | 0.12美元 | 1.21% |
+| 美元 | 5.00% | -0.04美元 | -0.20% |
 
-![Stress losses](stress.svg)
+**为什么不用优化器加仓美元来达标：** 情景里只有美元上涨，优化结果会大量买入美元。可是2025年关税冲击中美元和股票一起下跌，这种做法是在押注情景。因此所有方案只允许卖出换成现金。
 
-Historical windows have different durations; these are revaluation episodes, not comparable daily VaR probabilities. Exit cost is a stipulated one-way full liquidation add-on, not observed market bid/ask or a liquidity model. The historical 10-session worst static-position loss is 16.15% (2008-09-26 to 2008-10-10), excluding exit cost. The stress loss limit applies to the listed scenarios, not every conceivable scenario.
+## 4. 8%的限额合理吗
+| 压力限额 | 至少要卖出 | 美股剩余 | 新兴市场剩余 | 历史波动率 |
+| --- | --- | --- | --- | --- |
+| 8% | 41.22% | 3.78% | 0.00% | 3.30% |
+| 10% | 33.54% | 11.46% | 0.00% | 4.18% |
+| 12% | 25.86% | 19.14% | 0.00% | 5.35% |
+| 15% | 14.49% | 30.00% | 0.51% | 7.35% |
+| 18% | 5.44% | 30.00% | 9.56% | 9.46% |
 
-## Risk concentrations and counterfactual
-500-day annualized ex-post volatility: 7.32%; hypothetical correlation blend toward +1 increases it to 9.26% with marginal variances unchanged. See signed Euler contributions in the CSV; diversification can produce negative contributions. Positive risk shares normalize positives only (not signed risk shares).
+限额越低，剩下的股票越少。8%和“约45%股票”的组合定位互相矛盾，委员会应先明确更看重哪一个。
 
-| Case | 99% VaR | 97.5% ES | Worst stress |
-| --- | --- | --- | --- |
-| Baseline | 1.26% | 1.31% | 19.80% |
-| 10% cash counterfactual | 1.10% | 1.12% | 16.84% |
+## 5. 执行分工
+| 时间 | 事项 | 负责 |
+| --- | --- | --- |
+| 当天 | 核对持仓、价格和情景；通知投资经理和风险负责人 | 市场风险分析 |
+| 3个交易日内 | 提交减仓或对冲方案，核实真实买卖价差和税费 | 投资经理、交易 |
+| 5个交易日内 | 决定临时例外的上限和到期日，或批准减仓 | 风险委员会 |
+| 每次调整后 | 重算全部限额；仍超限就继续上报 | 市场风险分析 |
 
-The cash counterfactual shifts five percentage points from each equity ETF into zero-return USD cash. It omits cash carry, taxes, market impact and opportunity cost, and is not selected by performance optimization. If residual stress still breaches, repeat the risk review rather than declaring success. Holding the exit-cost add-on fixed, scaling the worst scenario's joint market shocks linearly to 0.40× reaches the illustrative limit; this is a reverse-stress heuristic, not scenario likelihood.
-
-## Operational response
-1. Same day: market risk analyst checks data quality, limit definitions and P&L reconciliation; notify desk and risk manager of breaches.
-2. Next review: desk explains positions and proposes alternative hedges/reductions; treasury checks liquidity and funding; independent model validation checks calibration and clustering.
-3. Risk committee decides on temporary limit exception or remediation deadline, tracks owner and recalculates all limits; no automated trading. Record scenario assumptions and approvals.
-
-## Scope
-Weights, NAV, limits, scenario shocks, exit costs and response owners are illustrative. Daily forecast losses use hypothetical daily target-weight rebalancing at constant notional; stress uses static endpoint positions, no rebalancing within event. No derivatives, leverage, margin, intraday liquidity, security-level rates/FX or actual booked positions. See README for price provenance and reproduction.
+## 局限
+组合、限额、假设情景、退出成本、负责人和时限都是示例。历史收益来自2008–2026年的回溯计算，不是预测，现金利息没有计入，所以减仓的收益代价被高估。没有衍生品、杠杆、盘中流动性和真实盈亏数据。价格来自第三方镜像，见 `data/README.md`。

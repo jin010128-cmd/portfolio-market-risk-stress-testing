@@ -1,5 +1,5 @@
 metric,value,limit,status,owner,response
-1-day 99% VaR,0.0125676904,0.0175,PASS,Risk analytics,Verify data and model; desk explain exposure; escalate to risk committee
-1-day 97.5% ES,0.0130658824,0.0225,PASS,Risk analytics,Review fat-tail exposures/limits and correlated risk
+1-day 99% VaR,0.0272838508,0.0175,BREACH,Risk analytics,Verify data and model; desk explain exposure; escalate to risk committee
+1-day 97.5% ES,0.0258698305,0.0225,BREACH,Risk analytics,Review fat-tail exposures/limits and correlated risk
 Worst listed stress incl. exit cost,0.198025,0.08,BREACH,Portfolio risk,Request exposure reduction/hedge alternatives; validate execution costs
-Largest positive vol contribution share,0.429278047,0.6,PASS,Portfolio risk,Review concentration by desk and asset; no forced trade without authorization
+Largest positive vol contribution share,0.467223504,0.6,PASS,Portfolio risk,Review concentration by desk and asset; no forced trade without authorization

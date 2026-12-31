@@ -17,6 +17,18 @@ COVID-19 liquidation,UUP,0.0393906134,-0.00196953067
 2022 inflation / rate shock,HYG,-0.109828842,0.0164743262
 2022 inflation / rate shock,GLD,-0.00772115083,0.000772115083
 2022 inflation / rate shock,UUP,0.0946067469,-0.00473033735
+2025 tariff shock,SPY,-0.187552352,0.0562657056
+2025 tariff shock,EEM,-0.136709947,0.020506492
+2025 tariff shock,IEF,0.0273111922,-0.00682779804
+2025 tariff shock,HYG,-0.0410592912,0.00615889368
+2025 tariff shock,GLD,0.0160605719,-0.00160605719
+2025 tariff shock,UUP,-0.0328654097,0.00164327049
+2026 autumn EM and gold drawdown,SPY,-0.103199368,0.0309598104
+2026 autumn EM and gold drawdown,EEM,-0.203668128,0.0305502192
+2026 autumn EM and gold drawdown,IEF,-0.00664574549,0.00166143637
+2026 autumn EM and gold drawdown,HYG,-0.0297847409,0.00446771113
+2026 autumn EM and gold drawdown,GLD,-0.235991504,0.0235991504
+2026 autumn EM and gold drawdown,UUP,0.0571021056,-0.00285510528
 Equity crash / flight to quality,SPY,-0.25,0.075
 Equity crash / flight to quality,EEM,-0.3,0.045
 Equity crash / flight to quality,IEF,0.05,-0.0125

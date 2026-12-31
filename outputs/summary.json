@@ -1,29 +1,32 @@
 {
   "data_kind": "historical-mirror",
-  "price_sha256": "ed8eea6bad028e114db0bb923b1eadd6c26ed7b4799d2449c9ebba375437abc4",
+  "price_sha256": "a1ba55495d9865a40e5289889a2e79b04b64a5cbe098f505ad377d5ac3ff26e9",
   "first_price": "2007-12-31",
-  "last_price": "2024-12-31",
-  "price_rows": 4280,
-  "return_rows": 4279,
+  "last_price": "2026-12-24",
+  "price_rows": 4777,
+  "return_rows": 4776,
   "notional_usd": 10000000,
   "selected_model": "Filtered historical",
   "validation_coverage_rule_pass": true,
-  "annual_vol_500": 0.07323231319113395,
-  "adverse_correlation_vol": 0.09255997945240162,
+  "annual_vol_500": 0.10183717878297432,
+  "adverse_correlation_vol": 0.12209804341380136,
   "worst_historical_10_sessions": {
     "start": "2008-09-26",
     "end": "2008-10-10",
     "loss": 0.16153738252062047
   },
   "risk_breaches": [
+    "1-day 99% VaR",
+    "1-day 97.5% ES",
     "Worst listed stress incl. exit cost"
   ],
   "snapshot": {
     "case": "Baseline",
-    "var99": 0.01256769043567512,
-    "es975": 0.013065882367197738,
+    "var99": 0.027283850775138615,
+    "es975": 0.025869830492025726,
     "worst_stress": 0.198025,
     "worst_scenario": "Joint drawdown / diversification breakdown",
     "historical_assumed_exit_cost": 0.001025
-  }
+  },
+  "spy_fully_hedged_worst_stress": 0.120025
 }

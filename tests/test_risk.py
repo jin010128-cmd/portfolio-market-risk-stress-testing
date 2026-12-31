@@ -4,7 +4,8 @@ import tempfile
 import numpy as np
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
-from risk import empirical_tail, ewma_state, forecasts, backtest_one, choose_model, risk_contributions, stress_rows, load_prices
+from risk import empirical_tail, ewma_state, forecasts, backtest_one, choose_model, risk_contributions, stress_rows, load_prices, backtests
+from remediation import losses, min_sale, scale_down, equity_hedge
 class RiskTests(unittest.TestCase):
     def test_empirical_tail_fractional(self):
         # Worst 1.5 of 10 observations, not an average of all >= quantile ties.
@@ -57,4 +58,24 @@ class RiskTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"bad.csv";p.write_text("Date,A\n2020-01-02,2\n2020-01-01,3\n")
             with self.assertRaises(ValueError):load_prices(p,["A"])
+
+class RemediationTests(unittest.TestCase):
+    def setUp(self):
+        self.w=pd.Series({"A":.6,"B":.4}); self.c=pd.Series({"A":.001,"B":.002})
+        self.s=pd.DataFrame({"A":[-.3,-.1],"B":[-.1,-.2]},index=["x","y"])
+    def test_min_sale_meets_limit_and_never_buys(self):
+        x=min_sale(self.w,self.s,self.c,.08)
+        self.assertLessEqual(losses(x[["A","B"]],self.s,self.c).max(),.08+1e-9)
+        self.assertTrue((x[["A","B"]]<=self.w+1e-12).all()); self.assertAlmostEqual(x.sum(),1)
+    def test_min_sale_is_not_worse_than_scaling(self):
+        self.assertLessEqual(min_sale(self.w,self.s,self.c,.08)["CASH"],scale_down(self.w,self.s,self.c,.08)["CASH"]+1e-12)
+    def test_no_sale_when_already_inside_limit(self):
+        self.assertAlmostEqual(min_sale(self.w,self.s,self.c,.5)["CASH"],0)
+    def test_full_hedge_removes_only_that_asset(self):
+        np.testing.assert_allclose(equity_hedge(self.w,self.s,self.c,"A"),-(self.s.B*.4)+.6*.001+.4*.002)
+    def test_fresh_period_is_separate(self):
+        d=pd.bdate_range("2024-12-02",periods=60)
+        f=pd.DataFrame({"target_date":d,"model":"A","alpha":.95,"actual_loss":0.,"var":.02,"es":.03})
+        b=backtests(f,"2018-01-01","2021-01-01","2025-01-01").set_index("period")
+        self.assertEqual(b.n["holdout"]+b.n["fresh"],60); self.assertEqual(b.n["holdout"],int((d<"2025-01-01").sum()))
 if __name__=="__main__":unittest.main()

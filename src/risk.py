@@ -89,10 +89,11 @@ def backtest_one(g):
                 expected_es_on_breaches=float(e[hits==1].mean()) if k else np.nan,
                 sparse_transitions=bool(k<10 or min(n01+n11,n10+n11)<10))
 
-def backtests(f, validation_start, holdout_start):
+def backtests(f, validation_start, holdout_start, fresh_start=None):
     f=f.dropna(subset=["target_date"]).copy()
     f["period"]=np.where(f.target_date>=pd.Timestamp(holdout_start),"holdout",
                           np.where(f.target_date>=pd.Timestamp(validation_start),"validation","development"))
+    if fresh_start: f.loc[f.target_date>=pd.Timestamp(fresh_start),"period"]="fresh"
     rows=[]
     for (period,model,alpha),g in f.groupby(["period","model","alpha"],sort=True):
         rows.append(dict(period=period,model=model,alpha=alpha,**backtest_one(g)))

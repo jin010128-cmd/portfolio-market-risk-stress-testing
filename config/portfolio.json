@@ -2,7 +2,7 @@
   "base_currency": "USD",
   "notional_usd": 10000000,
   "start": "2007-12-31",
-  "end": "2024-12-31",
+  "end": "2026-12-24",
   "weights": {"SPY": 0.30, "EEM": 0.15, "IEF": 0.25, "HYG": 0.15, "GLD": 0.10, "UUP": 0.05},
   "asset_labels": {"SPY":"US equities","EEM":"Emerging-market equities","IEF":"Intermediate US Treasury","HYG":"High-yield corporate bonds","GLD":"Gold","UUP":"Long USD index proxy"},
   "window": 500,
@@ -10,8 +10,10 @@
   "ewma_seed": 60,
   "validation_start": "2018-01-01",
   "holdout_start": "2021-01-01",
+  "fresh_start": "2025-01-01",
   "alpha_levels": [0.95, 0.975, 0.99],
   "limits": {"var99_pct":0.0175, "es975_pct":0.0225, "stress_loss_pct":0.08, "positive_risk_contribution_share":0.60},
   "exit_cost_bps": {"SPY":5,"EEM":15,"IEF":5,"HYG":25,"GLD":10,"UUP":10,"CASH":0},
+  "limit_grid": [0.08, 0.10, 0.12, 0.15, 0.18],
   "candidate_cash_shift": {"SPY":-0.05,"EEM":-0.05,"CASH":0.10}
 }
