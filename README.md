@@ -3,7 +3,7 @@
 **一个1,000万美元的跨资产组合，风险超限了，该怎么处理？**
 从每日风险计量、模型检验、压力测试，到算出要减多少仓、代价多大、限额是否合理。
 
-[风险委员会简报](outputs/committee_brief.md) · [面试复盘](docs/interview_cn.md) · [方法说明（英文）](docs/model_card.md) · [数据来源](data/README.md)
+[风险委员会简报](outputs/committee_brief.md) · [学习手册](docs/study_guide.md) · [面试复盘](docs/interview_cn.md) · [方法说明（英文）](docs/model_card.md) · [数据来源](data/README.md)
 
 ## 结论（截至2026-12-24）
 
