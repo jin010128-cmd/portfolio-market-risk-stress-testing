@@ -1,0 +1,43 @@
+scenario,asset,shock,loss
+GFC repricing,SPY,-0.294057585,0.0882172756
+GFC repricing,EEM,-0.328133635,0.0492200452
+GFC repricing,IEF,-0.0182806851,0.00457017128
+GFC repricing,HYG,-0.2530628,0.03795942
+GFC repricing,GLD,0.10152214,-0.010152214
+GFC repricing,UUP,0.0271269595,-0.00135634797
+COVID-19 liquidation,SPY,-0.337172715,0.101151814
+COVID-19 liquidation,EEM,-0.307935822,0.0461903733
+COVID-19 liquidation,IEF,0.063759372,-0.015939843
+COVID-19 liquidation,HYG,-0.218961678,0.0328442517
+COVID-19 liquidation,GLD,-0.0361683263,0.00361683263
+COVID-19 liquidation,UUP,0.0393906134,-0.00196953067
+2022 inflation / rate shock,SPY,-0.181753691,0.0545261074
+2022 inflation / rate shock,EEM,-0.205636707,0.0308455061
+2022 inflation / rate shock,IEF,-0.151552013,0.0378880032
+2022 inflation / rate shock,HYG,-0.109828842,0.0164743262
+2022 inflation / rate shock,GLD,-0.00772115083,0.000772115083
+2022 inflation / rate shock,UUP,0.0946067469,-0.00473033735
+Equity crash / flight to quality,SPY,-0.25,0.075
+Equity crash / flight to quality,EEM,-0.3,0.045
+Equity crash / flight to quality,IEF,0.05,-0.0125
+Equity crash / flight to quality,HYG,-0.12,0.018
+Equity crash / flight to quality,GLD,0.05,-0.005
+Equity crash / flight to quality,UUP,0.06,-0.003
+Rates +200bp / spread +200bp,SPY,-0.12,0.036
+Rates +200bp / spread +200bp,EEM,-0.14,0.021
+Rates +200bp / spread +200bp,IEF,-0.136,0.034
+Rates +200bp / spread +200bp,HYG,-0.14,0.021
+Rates +200bp / spread +200bp,GLD,-0.08,0.008
+Rates +200bp / spread +200bp,UUP,0.05,-0.0025
+USD surge / EM risk-off,SPY,-0.09,0.027
+USD surge / EM risk-off,EEM,-0.24,0.036
+USD surge / EM risk-off,IEF,0.02,-0.005
+USD surge / EM risk-off,HYG,-0.08,0.012
+USD surge / EM risk-off,GLD,-0.1,0.01
+USD surge / EM risk-off,UUP,0.1,-0.005
+Joint drawdown / diversification breakdown,SPY,-0.26,0.078
+Joint drawdown / diversification breakdown,EEM,-0.33,0.0495
+Joint drawdown / diversification breakdown,IEF,-0.13,0.0325
+Joint drawdown / diversification breakdown,HYG,-0.18,0.027
+Joint drawdown / diversification breakdown,GLD,-0.12,0.012
+Joint drawdown / diversification breakdown,UUP,0.04,-0.002

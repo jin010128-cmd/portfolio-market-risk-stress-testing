@@ -1,0 +1,29 @@
+{
+  "data_kind": "historical-mirror",
+  "price_sha256": "ed8eea6bad028e114db0bb923b1eadd6c26ed7b4799d2449c9ebba375437abc4",
+  "first_price": "2007-12-31",
+  "last_price": "2024-12-31",
+  "price_rows": 4280,
+  "return_rows": 4279,
+  "notional_usd": 10000000,
+  "selected_model": "Filtered historical",
+  "validation_coverage_rule_pass": true,
+  "annual_vol_500": 0.07323231319113395,
+  "adverse_correlation_vol": 0.09255997945240162,
+  "worst_historical_10_sessions": {
+    "start": "2008-09-26",
+    "end": "2008-10-10",
+    "loss": 0.16153738252062047
+  },
+  "risk_breaches": [
+    "Worst listed stress incl. exit cost"
+  ],
+  "snapshot": {
+    "case": "Baseline",
+    "var99": 0.01256769043567512,
+    "es975": 0.013065882367197738,
+    "worst_stress": 0.198025,
+    "worst_scenario": "Joint drawdown / diversification breakdown",
+    "historical_assumed_exit_cost": 0.001025
+  }
+}

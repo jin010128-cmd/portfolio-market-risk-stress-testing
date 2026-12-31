@@ -1,0 +1,13 @@
+{
+  "hypothetical": [
+    {"name":"Equity crash / flight to quality","description":"Equities and high-yield credit fall; Treasury, gold and USD rally.","shocks":{"SPY":-0.25,"EEM":-0.30,"IEF":0.05,"HYG":-0.12,"GLD":0.05,"UUP":0.06}},
+    {"name":"Rates +200bp / spread +200bp","description":"IEF sensitivity approximated with 6.8-year effective duration; HYG with 3.5-year combined rate/spread duration. Other ETF moves are stipulated; no convexity.","shocks":{"SPY":-0.12,"EEM":-0.14,"IEF":-0.136,"HYG":-0.14,"GLD":-0.08,"UUP":0.05}},
+    {"name":"USD surge / EM risk-off","description":"USD index proxy rallies; EM and gold weaken. No separate FX overlay to avoid double counting ETF USD returns.","shocks":{"SPY":-0.09,"EEM":-0.24,"IEF":0.02,"HYG":-0.08,"GLD":-0.10,"UUP":0.10}},
+    {"name":"Joint drawdown / diversification breakdown","description":"Equity, rates, credit and gold fall together; USD only partly offsets.","shocks":{"SPY":-0.26,"EEM":-0.33,"IEF":-0.13,"HYG":-0.18,"GLD":-0.12,"UUP":0.04}}
+  ],
+  "historical": [
+    {"name":"GFC repricing","start":"2008-09-12","end":"2008-10-10"},
+    {"name":"COVID-19 liquidation","start":"2020-02-19","end":"2020-03-23"},
+    {"name":"2022 inflation / rate shock","start":"2021-12-31","end":"2022-12-30"}
+  ]
+}

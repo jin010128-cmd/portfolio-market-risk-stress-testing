@@ -1,0 +1,3 @@
+case,var99,es975,worst_stress,worst_scenario,historical_assumed_exit_cost
+Baseline,0.0125676904,0.0130658824,0.198025,Joint drawdown / diversification breakdown,0.001025
+10% cash counterfactual,0.0109772193,0.0112274445,0.168425,Joint drawdown / diversification breakdown,0.000925

@@ -1,0 +1,28 @@
+# Methodology and independent model review
+
+## 1. Question and operating boundary
+The desk is a hypothetical USD 10m long-only liquid ETF book, not a client account. Constant target weights (daily return aggregation, assumed rebalancing) deliberately isolate market risk; no transaction-cost-adjusted performance, leverage, security selection or recommendation. Static scenario revaluation uses the **current** target positions and holds quantities fixed during each episode.
+
+## 2. Measures and sign convention
+For daily adjusted prices P, simple return r=P(t)/P(t−1)−1, portfolio loss L=−w'r. VaR(a) is the a-quantile of the positive-for-loss distribution; expected shortfall is the mean of its worst (1−a) probability mass. A VaR breach is strictly L>VaR. Multiply decimal NAV by USD 10m for currency risk. No square-root-of-time extrapolation of VaR to crisis horizons.
+- **Historical**: previous 500 realized portfolio losses; inverted empirical CDF VaR, fractional-order tail ES to avoid rounding bias. Treats old and recent observations equally.
+- **EWMA Gaussian**: zero mean, sigma²(t)=.94 sigma²(t−1)+.06 r²(t−1); 60-return initial mean squared seed; normal quantile and tail conditional mean. Reacts quickly but may underestimate fat tails.
+- **Filtered historical**: standardize each of the preceding 500 realized losses by its own ex-ante EWMA sigma, then multiply empirical VaR/ES by the current pre-observation sigma. Preserves empirical residual tails, assumes standardized losses approximately stable; correlation is implicit in fixed-weight portfolio returns.
+- All three forecasts start only after 60 + 500 return observations. At date t, the last permitted return is t−1. Snapshot after 2024-12-31 uses all observed returns but is not backtested against a fabricated next day.
+
+## 3. Validation design
+Development dates before 2018 (methods/config); validation 2018–2020, final holdout 2021–2024 (one forecast per session). Parameters are fixed before holdout in this demonstration; this is retrospective chronological validation, not evidence of a historically pre-registered test. Method selected at 99% using validation only: require exact binomial coverage p≥.05 and Christoffersen independence p≥.05, then minimize mean quantile pinball loss. If no method qualifies, use the lowest validation pinball as explicitly provisional, escalate. Selection is independent of holdout. Do not select on an attractive chart.
+- Frequency: exact binomial test and Kupiec unconditional coverage likelihood-ratio statistic.
+- Independence: Christoffersen two-state transition likelihood ratio; conditional coverage combines with UC. Asymptotic tests can be underpowered, especially at 99%; exact frequency test assumes iid breaches under null, so clustering requires separate assessment. Zero/rare transition states get missing or sparse flags, not a pass.
+- Calibration: compare quantile pinball, realized exceedance count, mean loss on breach days and mean ES on those same days. Last two are a tail diagnostic, not a formal ES test; distinct 95%, 97.5%, 99% confidence levels are reported.
+- Other validation needs: approved price/corporate action data, broader regime and multivariate sensitivity, P&L attribution and independent implementation, formal ES scoring/backtesting, model governance and periodic revalidation. No regulatory capital compliance claim (Basel FRTB measures require trading book, liquidity horizons, risk-factor eligibility, and more).
+
+A separate robustness table tests 250, 500 and 750 observations and .92, .94, .97 decay on validation only and end-date snapshot; these results do not modify the selected baseline.
+
+## 4. Stress and concentration
+Historical stress shocks are each asset's endpoint adjusted-price return in predeclared GFC/COVID/2022 periods, applied to the same fixed reference positions today. Historical periods differ in length and are not VaR probabilities. The 10-trading-session scan is ex-post and separately labeled. Hypothetical stress shocks are transparent analyst assumptions, including rough duration × rate and duration × spread proxies, not security-level duration measurements. Factor proxies overlap; ETF shocks are applied once, no double FX layer or extra overlay. Signed Euler volatility contribution w_i(Cw)_i/portfolio sigma uses 500-day sample covariance annualized by 252; component shares may be negative; the positive-only limit is separate and clearly named. A PSD correlation blend towards +1 illustrates loss of diversification; it is not a calibrated stressed covariance.
+- Liquidity: one-way stipulated full-exit costs by ETF; not observed bid-ask, order book depth, liquidation horizon or market impact. Reverse stress scales joint loss shocks with exit-cost add-on held fixed. Neither guarantees feasibility nor predicts occurrence.
+- Limit handling: compare 99% VaR, 97.5% ES, worst listed stress, positive concentration to illustrated risk policy at snapshot. Formally record escalation, responsibility, approval and residual limit status; not automated trading. Alternative weights are a pre-specified counterfactual, not optimized, and the comparison lacks carry, fees and market impact.
+
+## 5. Data and production limitations
+ETF adjusted closes proxy economic return and can be revised retroactively. No intraday marks, accrued financing, actual positions, bid/ask, derivative nonlinear Greeks, issuer-level defaults, currency look-through or securities-level curves. The source is an external mirror, validated for dates/positive values/known broad movement only, not independently reconciled to a licensed feed. No claim of production deployment or compliance. The sample and shocks are intended to demonstrate an analyst's risk decision loop.

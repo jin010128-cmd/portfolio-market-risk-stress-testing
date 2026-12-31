@@ -1,0 +1,8 @@
+scenario,kind,start,end,market_loss,assumed_exit_cost,loss_with_exit_cost,loss_usd
+GFC repricing,historical,2008-09-12,2008-10-10,0.16845835,0.001025,0.16948335,1694833.5
+COVID-19 liquidation,historical,2020-02-19,2020-03-23,0.165893898,0.001025,0.166918898,1669188.98
+2022 inflation / rate shock,historical,2021-12-31,2022-12-30,0.135775721,0.001025,0.136800721,1368007.21
+Equity crash / flight to quality,hypothetical,,,0.1175,0.001025,0.118525,1185250
+Rates +200bp / spread +200bp,hypothetical,,,0.1175,0.001025,0.118525,1185250
+USD surge / EM risk-off,hypothetical,,,0.075,0.001025,0.076025,760250
+Joint drawdown / diversification breakdown,hypothetical,,,0.197,0.001025,0.198025,1980250
